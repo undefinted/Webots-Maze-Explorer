@@ -1,0 +1,42 @@
+EBU6350 Python 工作流
+
+机器人与数据处理均使用 Python；日常运行与检查不依赖 MATLAB。
+
+老师文件与 Python 实现的对应
+
+maze_explorer.m 控制器骨架 → controllers/maze_explorer/maze_explorer.py。
+  使用 Webots Robot API、NumPy 与 Pillow；几何、建图、识别分别在独立模块中。
+check_outputs.m → 项目根目录 check_outputs.py。
+  teacher 模式覆盖原脚本的六类输出规则；strict 模式补充有限数、严格弧度范围、
+  标志对应图片、时间顺序和探索摘要一致性检查。默认同时执行两种模式。
+实验统计与画图 → tools/analyze_task_c.py、evaluate_run.py、plot_run.py。
+  NumPy 与 Matplotlib 只在停止运行后读取裁判真值，不向机器人提供真值。
+
+解压项目 ZIP 后
+
+1. 安装资源完整的 Webots R2025a，设置 Python 3.12 解释器。
+2. 用该解释器安装 requirements.txt，打开 worlds/random_maze.wbt。
+3. 停止运行后，在解压目录执行：
+     python check_outputs.py controllers/maze_explorer --profile both --json output_check.json
+   Windows 也可双击 Check-Outputs.cmd。
+4. 显示 ALL PYTHON CHECKS PASSED 且退出码为 0 表示两种 Python 检查均通过。
+   JSON 内的 teacher_contract_checks 和 strict_errors 给出逐项结果。
+
+本工作区
+
+  D:/Programs/ANACONDA/python.exe tools/check_outputs.py DevelopmentPack/controllers/maze_explorer --profile both --json output/python_output_check.json
+  或运行根目录 Check-Outputs.cmd。先停止机器人，避免读取尚在变化的输出。
+  单元测试：python -m unittest discover -s tests -v
+  自动运行归档：python tools/run_simulation.py --limit 3900 --wall-timeout 1800 --tag new_random
+
+兼容范围
+
+Python 适配检查按原脚本的文件规则实现，不是启动 MATLAB 执行 .m。
+原 check_outputs.m 保留且校验其哈希。JSON 明确记录 matlab_executed=false。
+CSV 必须为矩形；空白 confidence_log.csv 数据区按零次触发处理。
+这不声称逐字节复现 dlmread 对不规则 CSV 的全部解析行为。
+teacher 模式保留原脚本的 +/-3.2 rad 容差；strict 模式要求 [-pi,pi]，并检查
+原脚本未全面检查的 NaN/Inf、每个标志对应图片等条件。
+检查只读取输入日志；仅在明确指定 --json 时写出独立检查报告，不修补或制造实验日志。
+
+保留老师的世界、裁判、迷宫与模型。Python 适配不改变这些受保护文件。

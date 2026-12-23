@@ -1,0 +1,18 @@
+{
+  "stop_reason": "goal_reached",
+  "stop_time_s": 2565.408,
+  "cells_visited": 162,
+  "signs_found": 12,
+  "goal_reached_s": 2565.408,
+  "rule_on": true,
+  "phase": "drive",
+  "cell": [
+    15,
+    15
+  ],
+  "estimated_pose": [
+    3.5910157434012993,
+    -3.624673081750397,
+    -0.003857904024942904
+  ]
+}

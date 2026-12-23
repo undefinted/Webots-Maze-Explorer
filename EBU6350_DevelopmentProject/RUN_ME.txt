@@ -1,0 +1,11 @@
+EBU6350 Webots maze navigation
+
+Requires Webots R2025a and Python 3.12 with numpy and Pillow.
+Configure the Webots Python command for your interpreter, then install requirements.txt.
+Open worlds/random_maze.wbt. Do not save the world on exit.
+The controller reads its onboard sensors and local templates only.
+RULE_ON is True. Fixed maze/seed settings must be absent for ordinary runs.
+The included output files are the unaltered controller outputs of the example run.
+Output checks use Python: python check_outputs.py controllers/maze_explorer --profile both --json output_check.json
+On Windows, Check-Outputs.cmd runs the same checks. See PYTHON_WORKFLOW.txt.
+The reference MATLAB checker is preserved but is not needed by this Python workflow; MATLAB itself was not executed.

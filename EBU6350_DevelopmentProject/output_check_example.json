@@ -1,0 +1,50 @@
+{
+  "backend": "python",
+  "profile": "both",
+  "folder": "D:\\Learning\\大四上\\cognitive robot\\output\\.package_build\\20261108T093211590176Z\\EBU6350_DevelopmentProject\\controllers\\maze_explorer",
+  "generated_at_utc": "2026-11-08T09:32:14.246867+00:00",
+  "matlab_executed": false,
+  "teacher_script_sha256": "4e2acd321f7f7b3b171ad8954a650e2d43c86ffe6224c6f024e2426b8728e2fe",
+  "teacher_contract_checks": [
+    {
+      "file": "wallmap.csv",
+      "passed": true,
+      "detail": "15 x 15 wall codes"
+    },
+    {
+      "file": "pose_log.csv",
+      "passed": true,
+      "detail": "80169 pose samples"
+    },
+    {
+      "file": "signs_found.csv",
+      "passed": true,
+      "detail": "12 signs listed"
+    },
+    {
+      "file": "signs/",
+      "passed": true,
+      "detail": "12 sign pictures"
+    },
+    {
+      "file": "confidence_log.csv",
+      "passed": true,
+      "detail": "0 interventions; an empty data section is allowed"
+    },
+    {
+      "file": "exploration_times.csv",
+      "passed": true,
+      "detail": "six exploration summary values"
+    }
+  ],
+  "strict_errors": [],
+  "strict_log": [
+    "PASS wallmap.csv: 15 rows",
+    "PASS pose_log.csv: 80169 rows",
+    "PASS signs_found.csv: 12 rows",
+    "PASS confidence_log.csv: 0 rows",
+    "PASS exploration_times.csv: 1 rows"
+  ],
+  "passed": true,
+  "compatibility_note": "Python adaptation of the teacher output contracts, not MATLAB execution. Rectangular CSV is required; header-only confidence logs represent zero events."
+}

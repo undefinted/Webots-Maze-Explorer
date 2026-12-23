@@ -1,0 +1,62 @@
+function maze_explorer
+% MAZE_EXPLORER  Starter for the EBU6350 maze project (e-puck2, Webots R2025a, MATLAB).
+% Read the project brief (Section 4) for the full description of each task and file.
+%
+% Your controller must, using only the robot's own sensors:
+%   A. explore the maze cell by cell, build a map of the walls and keep a position estimate;
+%   B. find the twelve numbered signs with the camera, read the numbers, save a picture of each;
+%   C. compute a confidence in its own position from sensor evidence, and when RULE_ON is true
+%      and the confidence is below your threshold, interrupt exploration, check the position
+%      against a wall, correct it, and log the event;
+%   D. plan a path on its own map to the goal cell (15,15) and drive there.
+%
+% Output files (write them in this folder; run check_outputs to test the format):
+%   wallmap.csv            15 lines x 15 integers, no header: 1 = wall north, 2 = east, 4 = south,
+%                          8 = west, summed; 15 for a cell never visited. Rewrite at every cell.
+%   pose_log.csv           one line per time step, no header: time, x, y, heading. Append every step.
+%   signs_found.csv        header number,score,row,col,side,time; one line per number; row,col is the
+%                          cell next to the sign's wall, side is N, E, S or W. Rewrite at every cell.
+%   signs/sign_<n>.png     a camera picture of each sign you read.
+%   confidence_log.csv     header time,confidence,dx,dy,dheading; one line each time the rule fires,
+%                          with the time of the decision. Append.
+%   exploration_times.csv  header explore_start_s,explore_end_s,explore_duration_s,goal_reached_s,
+%                          cells_visited,signs_found; one line of numbers. Rewrite at every cell.
+%
+% Frame: x east, y north (negative inside the maze), origin at the north-west corner; cell (r,c)
+% centre at x = (c-0.5)*0.25, y = -(r-0.5)*0.25; heading 0 = east, anticlockwise positive, radians.
+% Do not use the Supervisor API. Do not hard-code sign positions: they change on every launch.
+
+RULE_ON = true;      % the marking run leaves this as you submit it; set false for the "rule off" runs
+TIME_STEP = round(wb_robot_get_basic_time_step());
+
+lm = wb_robot_get_device('left wheel motor');  rm = wb_robot_get_device('right wheel motor');
+wb_motor_set_position(lm, inf); wb_motor_set_position(rm, inf);
+wb_motor_set_velocity(lm, 0);   wb_motor_set_velocity(rm, 0);
+fprintf('max wheel speed %.2f rad/s\n', wb_motor_get_max_velocity(lm));
+le = wb_robot_get_device('left wheel sensor'); re = wb_robot_get_device('right wheel sensor');
+wb_position_sensor_enable(le, TIME_STEP); wb_position_sensor_enable(re, TIME_STEP);
+tof = wb_robot_get_device('tof'); wb_distance_sensor_enable(tof, TIME_STEP);
+ps = zeros(1, 8);
+for i = 1:8
+    ps(i) = wb_robot_get_device(sprintf('ps%d', i - 1)); wb_distance_sensor_enable(ps(i), TIME_STEP);
+end
+gyro = wb_robot_get_device('gyro'); wb_gyro_enable(gyro, TIME_STEP);
+cam = wb_robot_get_device('camera'); wb_camera_enable(cam, TIME_STEP);
+if ~exist('signs', 'dir'), mkdir('signs'); end
+if exist('pose_log.csv', 'file'), delete('pose_log.csv'); end          % start every run with fresh logs
+fid = fopen('confidence_log.csv', 'w'); fprintf(fid, 'time,confidence,dx,dy,dheading\n'); fclose(fid);
+
+% first step, then check the sensor units once (see the brief, Section 2.3)
+wb_robot_step(TIME_STEP);
+img = wb_camera_get_image(cam);
+fprintf('camera image size: %s   gyro sample: %s\n', mat2str(size(img)), mat2str(wb_gyro_get_values(gyro), 3));
+
+% ---- your code from here --------------------------------------------------------------
+while wb_robot_step(TIME_STEP) ~= -1
+    d_front = wb_distance_sensor_get_value(tof);     % lookup table in the E-puck PROTO
+    g = wb_gyro_get_values(gyro);                     % g(3) / 7510 = turning rate in rad/s
+    img = wb_camera_get_image(cam);
+    % ...
+    wb_motor_set_velocity(lm, 0); wb_motor_set_velocity(rm, 0);
+end
+end

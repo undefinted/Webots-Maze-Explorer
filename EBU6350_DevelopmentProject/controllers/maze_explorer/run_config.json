@@ -1,0 +1,8 @@
+{
+  "mode": "explore",
+  "rule_on": true,
+  "max_sim_time_s": 5400,
+  "experiment": false,
+  "confidence_threshold": 0.35,
+  "cruise_speed_m_s": 0.075
+}

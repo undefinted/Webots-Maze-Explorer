@@ -1,0 +1,5 @@
+EBU6350 Python Webots project
+
+Use Webots R2025a and Python 3.12. Install requirements.txt into that interpreter. In Webots Preferences set Python command to its absolute interpreter path. Clear MAZE_MAP and MAZE_SIGN_SEED for ordinary random operation. Open worlds/random_maze.wbt and run the simulation. RULE_ON is enabled. The robot explores, records signs and enters the goal after exploration.
+
+The included complete example is maze290. Run Check-Outputs.cmd after a run, or python check_outputs.py controllers/maze_explorer --profile both. The supplied v2 check_outputs.m is included as the course reference. The Python workflow performs output checks with check_outputs.py.
